@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aadharsh A | Full Stack Developer</title>
+
+    <meta name="description"
+          content="Aadharsh A - Full Stack Developer specializing in Python, Django, React.js, JavaScript and modern web development.">
+
+    <meta name="keywords"
+          content="Aadharsh A, Full Stack Developer, Python Developer, Django Developer, React Developer, Web Developer, Software Developer">
+
+    <meta name="author" content="Aadharsh A">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+
+                    fontFamily: {
+                        inter: ["Inter", "sans-serif"],
+                        space: ["Space Grotesk", "sans-serif"]
+                    },
+
+                    colors: {
+                        accent: "#ff3b81"
+                    },
+
+                    animation: {
+                        float: "float 5s ease-in-out infinite",
+                        marquee: "marquee 20s linear infinite",
+                        pulseGlow: "pulseGlow 2.5s ease-in-out infinite",
+                        spinSlow: "spin 18s linear infinite",
+                        bounceSoft: "bounceSoft 2s ease-in-out infinite"
+                    },
+
+                    keyframes: {
+
+                        float: {
+                            "0%,100%": {
+                                transform: "translateY(0)"
+                            },
+                            "50%": {
+                                transform: "translateY(-12px)"
+                            }
+                        },
+
+                        marquee: {
+                            "0%": {
+                                transform: "translateX(0)"
+                            },
+                            "100%": {
+                                transform: "translateX(-50%)"
+                            }
+                        },
+
+                        pulseGlow: {
+                            "0%,100%": {
+                                opacity: "0.3"
+                            },
+                            "50%": {
+                                opacity: "0.8"
+                            }
+                        },
+
+                        bounceSoft: {
+                            "0%,100%": {
+                                transform: "translateY(0)"
+                            },
+                            "50%": {
+                                transform: "translateY(-7px)"
+                            }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: #f8fafc;
+            font-family: "Inter", sans-serif;
+            overflow-x: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(255,59,129,.13),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 90% 20%,
+                    rgba(99,102,241,.13),
+                    transparent 25%
+                ),
+                #060606;
+        }
+
+        ::selection {
+            background: #ff3b81;
+            color: white;
+        }
+
+        .font-space {
+            font-family: "Space Grotesk", sans-serif;
+        }
+
+        /* GRID BACKGROUND */
+
+        .grid-background {
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,.025) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,.025) 1px,
+                    transparent 1px
+                );
+
+            background-size: 45px 45px;
+        }
+
+        /* GLASS */
+
+        .glass {
+            background: rgba(255,255,255,.045);
+            border: 1px solid rgba(255,255,255,.08);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            transition: .35s ease;
+        }
+
+        .glass:hover {
+            border-color: rgba(255,59,129,.35);
+            box-shadow: 0 15px 50px rgba(0,0,0,.25);
+        }
+
+        /* GRADIENT TEXT */
+
+        .gradient-text {
+            background:
+                linear-gradient(
+                    90deg,
+                    #ff3b81,
+                    #a855f7,
+                    #6366f1
+                );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* BUTTON */
+
+        .gradient-btn {
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff3b81,
+                    #8b5cf6
+                );
+
+            transition: .3s ease;
+        }
+
+        .gradient-btn:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 15px 45px rgba(255,59,129,.3);
+        }
+
+        /* REVEAL */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition:
+                opacity .8s ease,
+                transform .8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* PROJECT */
+
+        .project-card {
+            transition: .4s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* SKILL */
+
+        .skill-card {
+            transition: .35s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-7px);
+            background: rgba(255,255,255,.075);
+        }
+
+        /* TIMELINE */
+
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background:
+                linear-gradient(
+                    to bottom,
+                    #ff3b81,
+                    #8b5cf6,
+                    transparent
+                );
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 13px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #ff3b81;
+            box-shadow:
+                0 0 0 6px rgba(255,59,129,.1),
+                0 0 25px rgba(255,59,129,.5);
+        }
+
+        /* PROGRESS BAR */
+
+        #progressBar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            z-index: 9999;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ff3b81,
+                    #a855f7,
+                    #6366f1
+                );
+        }
+
+        /* FLOATING BADGE */
+
+        .floating-badge {
+            animation: bounceSoft 2s ease-in-out infinite;
+        }
+
+        /* SCROLLBAR */
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #060606;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 20px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff3b81;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 640px) {
+
+            .hero-heading {
+                font-size: 3.1rem;
+                line-height: 1.05;
+            }
+
+            .section-title {
+                font-size: 2.25rem;
+            }
+
+            .timeline-line {
+                left: 15px;
+            }
+
+            .timeline-dot {
+                left: 8px;
+            }
+        }
+
+    </style>
+</head>
+
+<body class="grid-background">
+
+<div id="progressBar"></div>
+
+<!-- NAVBAR -->
+
+<header id="navbar"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+
+    <nav class="border-b border-white/5 bg-black/60 backdrop-blur-xl">
+
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+
+            <div class="h-20 flex items-center justify-between">
+
+                <a href="#home"
+                   class="font-space text-2xl font-bold">
+                    Aadharsh<span class="gradient-text">.</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-7">
+
+                    <a href="#home"
+                       class="text-sm text-gray-400 hover:text-white transition">
+                        Home
+                    </a>
+
+                    <a href="#about"
+                       class="text-sm text-gray-400 hover:text-white transition">
+                        About
+                    </a>
+
+                    <a href="#education"
+                       class="text-sm text-gray-400 hover:text-white transition">
+                        Education
+                    </a>
+
+                    <a href="#skills"
+                       class="text-sm text-gray-400 hover:text-white transition">
+                        Skills
+                    </a>
+
+                    <a href="#projects"
+                       class="text-sm text-gray-400 hover:text-white transition">
+                        Projects
+                    </a>
+
+                    <a href="#experience"
+                       class="text-sm text-gray-400 hover:text-white transition">
+                        Experience
+                    </a>
+
+                    <a href="#contact"
+                       class="text-sm text-gray-400 hover:text-white transition">
+                        Contact
+                    </a>
+
+                </div>
+
+                <a href="#contact"
+                   class="hidden md:inline-flex gradient-btn px-5 py-2.5 rounded-full text-sm font-semibold">
+                    Let's Talk
+                </a>
+
+                <button id="menuButton"
+                        class="md:hidden w-11 h-11 rounded-xl glass flex items-center justify-center"
+                        aria-label="Open menu">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+            </div>
+
+            <!-- MOBILE MENU -->
+
+            <div id="mobileMenu"
+                 class="hidden md:hidden pb-5">
+
+                <div class="glass rounded-2xl p-5 space-y-4">
+
+                    <a href="#home"
+                       class="mobile-link block text-gray-300">
+                        Home
+                    </a>
+
+                    <a href="#about"
+                       class="mobile-link block text-gray-300">
+                        About
+                    </a>
+
+                    <a href="#education"
+                       class="mobile-link block text-gray-300">
+                        Education
+                    </a>
+
+                    <a href="#skills"
+                       class="mobile-link block text-gray-300">
+                        Skills
+                    </a>
+
+                    <a href="#projects"
+                       class="mobile-link block text-gray-300">
+                        Projects
+                    </a>
+
+                    <a href="#experience"
+                       class="mobile-link block text-gray-300">
+                        Experience
+                    </a>
+
+                    <a href="#contact"
+                       class="mobile-link block text-gray-300">
+                        Contact
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+</header>
+
+
+<main id="home">
+
+<!-- HERO -->
+
+<section class="min-h-screen flex items-center pt-28 pb-20 relative overflow-hidden">
+
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-pink-600/15 rounded-full blur-[120px] animate-pulseGlow"></div>
+
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-indigo-600/15 rounded-full blur-[120px]"></div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
+
+        <div class="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+
+            <div class="reveal">
+
+                <div class="inline-flex items-center gap-3 glass rounded-full px-4 py-2 mb-7">
+
+                    <span class="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse"></span>
+
+                    <span class="text-xs sm:text-sm text-gray-300">
+                        Open to opportunities
+                    </span>
+
+                </div>
+
+                <p class="text-pink-400 font-semibold mb-4">
+                    HELLO, I'M
+                </p>
+
+                <h1 class="hero-heading font-space text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
+
+                    Aadharsh
+                    <br>
+
+                    <span class="gradient-text">
+                        A.
+                    </span>
+
+                </h1>
+
+                <h2 class="mt-6 text-xl sm:text-2xl font-semibold text-gray-300">
+
+                    <span id="typing"></span>
+
+                    <span class="text-pink-400">|</span>
+
+                </h2>
+
+                <p class="mt-6 text-gray-400 leading-8 max-w-xl text-base sm:text-lg">
+
+                    I build modern, responsive and user-focused web
+                    applications using Python, Django, React.js,
+                    JavaScript and modern web technologies.
+
+                </p>
+
+                <div class="flex flex-wrap gap-4 mt-8">
+
+                    <a href="#projects"
+                       class="gradient-btn px-6 sm:px-7 py-3.5 rounded-xl font-semibold">
+
+                        View My Work
+
+                        <i class="fa-solid fa-arrow-right ml-2"></i>
+
+                    </a>
+
+                    <a href="#contact"
+                       class="glass px-6 sm:px-7 py-3.5 rounded-xl font-semibold hover:bg-white/10 transition">
+
+                        Contact Me
+
+                    </a>
+
+                </div>
+
+                <div class="flex gap-5 mt-8">
+
+                    <a href="https://github.com/Aadharsh3171"
+                       target="_blank"
+                       rel="noopener"
+                       class="w-11 h-11 glass rounded-xl flex items-center justify-center hover:text-pink-400 transition">
+
+                        <i class="fa-brands fa-github"></i>
+
+                    </a>
+
+                    <a href="mailto:aadharshaadhu@gmail.com"
+                       class="w-11 h-11 glass rounded-xl flex items-center justify-center hover:text-pink-400 transition">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO DEVELOPER CARD -->
+
+            <div class="reveal">
+
+                <div class="relative max-w-xl mx-auto">
+
+                    <div class="absolute inset-10 bg-pink-600/20 blur-[100px] rounded-full"></div>
+
+                    <div class="glass rounded-[2rem] p-5 sm:p-7 relative animate-float">
+
+                        <div class="flex items-center gap-2 mb-6">
+
+                            <span class="w-3 h-3 bg-red-400 rounded-full"></span>
+                            <span class="w-3 h-3 bg-yellow-400 rounded-full"></span>
+                            <span class="w-3 h-3 bg-green-400 rounded-full"></span>
+
+                            <span class="ml-auto text-xs text-gray-500">
+                                aadharsh.dev
+                            </span>
+
+                        </div>
+
+                        <div class="rounded-2xl bg-black/60 border border-white/5 p-6 sm:p-8">
+
+                            <div class="flex items-center gap-5">
+
+                                <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center text-3xl font-bold">
+
+                                    AA
+
+                                </div>
+
+                                <div>
+
+                                    <p class="text-gray-500 text-sm">
+                                        Full Stack Developer
+                                    </p>
+
+                                    <h3 class="font-space text-2xl font-bold mt-1">
+                                        Aadharsh A
+                                    </h3>
+
+                                </div>
+
+                            </div>
+
+                            <div class="mt-8 space-y-4">
+
+                                <div class="flex items-center gap-3">
+
+                                    <i class="fa-brands fa-python text-pink-400"></i>
+
+                                    <span class="text-gray-300 text-sm">
+                                        Python & Django
+                                    </span>
+
+                                </div>
+
+                                <div class="flex items-center gap-3">
+
+                                    <i class="fa-brands fa-react text-purple-400"></i>
+
+                                    <span class="text-gray-300 text-sm">
+                                        React.js
+                                    </span>
+
+                                </div>
+
+                                <div class="flex items-center gap-3">
+
+                                    <i class="fa-solid fa-database text-indigo-400"></i>
+
+                                    <span class="text-gray-300 text-sm">
+                                        SQL & Databases
+                                    </span>
+
+                                </div>
+
+                                <div class="flex items-center gap-3">
+
+                                    <i class="fa-solid fa-code text-pink-400"></i>
+
+                                    <span class="text-gray-300 text-sm">
+                                        Full Stack Development
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mt-5 flex items-center justify-between text-sm">
+
+                            <span class="text-gray-500">
+                                Building ideas into products
+                            </span>
+
+                            <span class="text-green-400">
+                                ● Available
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Floating badge -->
+
+                    <div class="floating-badge absolute -right-3 top-12 glass rounded-xl px-4 py-3 hidden sm:block">
+
+                        <div class="flex items-center gap-2">
+
+                            <i class="fa-solid fa-code text-pink-400"></i>
+
+                            <span class="text-xs font-semibold">
+                                Clean Code
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TECH MARQUEE -->
+
+<div class="border-y border-white/5 overflow-hidden py-5 bg-white/[0.015]">
+
+    <div class="flex whitespace-nowrap animate-marquee w-max">
+
+        <div class="flex gap-10 text-gray-500 font-space text-sm px-5">
+
+            <span>PYTHON</span>
+            <span>DJANGO</span>
+            <span>REACT</span>
+            <span>JAVASCRIPT</span>
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>SQL</span>
+            <span>GIT</span>
+            <span>GITHUB</span>
+            <span>BOOTSTRAP</span>
+
+            <span>PYTHON</span>
+            <span>DJANGO</span>
+            <span>REACT</span>
+            <span>JAVASCRIPT</span>
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>SQL</span>
+            <span>GIT</span>
+            <span>GITHUB</span>
+            <span>BOOTSTRAP</span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ABOUT -->
+
+<section id="about" class="py-24 sm:py-28">
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+            <div class="reveal">
+
+                <p class="text-pink-400 font-semibold mb-3">
+                    ABOUT ME
+                </p>
+
+                <h2 class="section-title font-space text-4xl sm:text-5xl font-bold">
+
+                    Developer with a
+
+                    <span class="gradient-text">
+                        passion for building.
+                    </span>
+
+                </h2>
+
+            </div>
+
+            <div class="reveal">
+
+                <p class="text-gray-400 leading-8">
+
+                    Hello! I am Aadharsh A, a passionate developer
+                    interested in frontend, backend and full-stack
+                    development.
+
+                </p>
+
+                <p class="text-gray-400 leading-8 mt-5">
+
+                    I enjoy creating responsive websites, developing
+                    backend applications with Python and Django,
+                    working with databases and solving real-world
+                    problems through technology.
+
+                </p>
+
+                <div class="grid grid-cols-3 gap-3 mt-8">
+
+                    <div class="glass rounded-2xl p-5 text-center">
+
+                        <p class="text-2xl font-bold gradient-text">
+                            3+
+                        </p>
+
+                        <p class="text-gray-500 text-xs mt-1">
+                            Projects
+                        </p>
+
+                    </div>
+
+                    <div class="glass rounded-2xl p-5 text-center">
+
+                        <p class="text-2xl font-bold gradient-text">
+                            9+
+                        </p>
+
+                        <p class="text-gray-500 text-xs mt-1">
+                            Technologies
+                        </p>
+
+                    </div>
+
+                    <div class="glass rounded-2xl p-5 text-center">
+
+                        <p class="text-2xl font-bold gradient-text">
+                            100%
+                        </p>
+
+                        <p class="text-gray-500 text-xs mt-1">
+                            Passion
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EDUCATION -->
+
+<section id="education"
+         class="py-24 sm:py-28 bg-white/[0.015]">
+
+    <div class="max-w-5xl mx-auto px-5 sm:px-6">
+
+        <div class="text-center reveal">
+
+            <p class="text-pink-400 font-semibold">
+                EDUCATION
+            </p>
+
+            <h2 class="section-title font-space text-4xl sm:text-5xl font-bold mt-3">
+
+                Academic Background
+
+            </h2>
+
+            <p class="text-gray-500 mt-4">
+                Building a strong foundation for a career in technology.
+            </p>
+
+        </div>
+
+
+        <div class="relative mt-14 pl-12">
+
+            <div class="timeline-line"></div>
+
+            <div class="timeline-dot top-8"></div>
+
+            <div class="glass rounded-3xl p-7 sm:p-9 reveal">
+
+                <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-5">
+
+                    <div>
+
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-pink-500/10 text-pink-300 text-xs font-semibold">
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                            Bachelor's Degree
+
+                        </div>
+
+                        <h3 class="font-space text-2xl sm:text-3xl font-bold mt-5">
+
+                            Bachelor of Engineering (BE)
+
+                        </h3>
+
+                        <p class="text-xl text-gray-300 mt-2">
+
+                            Computer Science
+
+                        </p>
+
+                    </div>
+
+                    <div class="glass rounded-xl px-4 py-3 text-sm text-gray-400">
+
+                        <i class="fa-solid fa-book-open text-pink-400 mr-2"></i>
+
+                        Computer Science & Engineering
+
+                    </div>
+
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4 mt-8">
+
+                    <div class="rounded-2xl bg-black/30 border border-white/5 p-5">
+
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">
+                            Qualification
+                        </p>
+
+                        <p class="font-semibold mt-2">
+                            Bachelor of Engineering (BE)
+                        </p>
+
+                    </div>
+
+                    <div class="rounded-2xl bg-black/30 border border-white/5 p-5">
+
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">
+                            Specialization
+                        </p>
+
+                        <p class="font-semibold mt-2">
+                            Computer Science
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS -->
+
+<section id="skills" class="py-24 sm:py-28">
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+
+        <div class="reveal">
+
+            <p class="text-pink-400 font-semibold">
+                MY STACK
+            </p>
+
+            <h2 class="section-title font-space text-4xl sm:text-5xl font-bold mt-3">
+                Skills & Technologies
+            </h2>
+
+        </div>
+
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mt-12">
+
+            <div class="skill-card glass rounded-2xl p-6 reveal">
+                <i class="fa-brands fa-python text-3xl text-pink-400"></i>
+                <h3 class="font-semibold mt-4">Python</h3>
+                <p class="text-xs text-gray-500 mt-1">Programming</p>
+            </div>
+
+            <div class="skill-card glass rounded-2xl p-6 reveal">
+                <i class="fa-solid fa-layer-group text-3xl text-purple-400"></i>
+                <h3 class="font-semibold mt-4">Django</h3>
+                <p class="text-xs text-gray-500 mt-1">Backend</p>
+            </div>
+
+            <div class="skill-card glass rounded-2xl p-6 reveal">
+                <i class="fa-brands fa-react text-3xl text-cyan-400"></i>
+                <h3 class="font-semibold mt-4">React.js</h3>
+                <p class="text-xs text-gray-500 mt-1">Frontend</p>
+            </div>
+
+            <div class="skill-card glass rounded-2xl p-6 reveal">
+                <i class="fa-brands fa-js text-3xl text-yellow-400"></i>
+                <h3 class="font-semibold mt-4">JavaScript</h3>
+                <p class="text-xs text-gray-500 mt-1">Frontend</p>
+            </div>
+
+            <div class="skill-card glass rounded-2xl p-6 reveal">
+                <i class="fa-brands fa-html5 text-3xl text-orange-400"></i>
+                <h3 class="font-semibold mt-4">HTML5</h3>
+                <p class="text-xs text-gray-500 mt-1">Structure</p>
+            </div>
+
+            <div class="skill-card glass rounded-2xl p-6 reveal">
+                <i class="fa-brands fa-css3-alt text-3xl text-blue-400"></i>
+                <h3 class="font-semibold mt-4">CSS3</h3>
+                <p class="text-xs text-gray-500 mt-1">Styling</p>
+            </div>
+
+            <div class="skill-card glass rounded-2xl p-6 reveal">
+                <i class="fa-solid fa-database text-3xl text-green-400"></i>
+                <h3 class="font-semibold mt-4">SQL</h3>
+                <p class="text-xs text-gray-500 mt-1">Database</p>
+            </div>
+
+            <div class="skill-card glass rounded-2xl p-6 reveal">
+                <i class="fa-brands fa-git-alt text-3xl text-red-400"></i>
+                <h3 class="font-semibold mt-4">Git</h3>
+                <p class="text-xs text-gray-500 mt-1">Version Control</p>
+            </div>
+
+            <div class="skill-card glass rounded-2xl p-6 reveal">
+                <i class="fa-brands fa-github text-3xl text-white"></i>
+                <h3 class="font-semibold mt-4">GitHub</h3>
+                <p class="text-xs text-gray-500 mt-1">Collaboration</p>
+            </div>
+
+            <div class="skill-card glass rounded-2xl p-6 reveal">
+                <i class="fa-brands fa-bootstrap text-3xl text-purple-400"></i>
+                <h3 class="font-semibold mt-4">Bootstrap</h3>
+                <p class="text-xs text-gray-500 mt-1">UI Framework</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects" class="py-24 sm:py-28 bg-white/[0.015]">
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col sm:flex-row justify-between gap-5 reveal">
+
+            <div>
+
+                <p class="text-pink-400 font-semibold">
+                    SELECTED WORK
+                </p>
+
+                <h2 class="section-title font-space text-4xl sm:text-5xl font-bold mt-3">
+                    Featured Projects
+                </h2>
+
+            </div>
+
+            <a href="https://github.com/Aadharsh3171"
+               target="_blank"
+               rel="noopener"
+               class="text-pink-400 font-semibold sm:pt-8">
+
+                View GitHub
+                <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+
+            </a>
+
+        </div>
+
+
+        <div class="grid lg:grid-cols-3 gap-6 mt-12">
+
+            <!-- PROJECT 1 -->
+
+            <article class="project-card glass rounded-3xl overflow-hidden reveal">
+
+                <div class="h-48 bg-gradient-to-br from-pink-600/30 via-purple-600/20 to-black flex items-center justify-center">
+
+                    <i class="fa-solid fa-cart-shopping text-6xl text-pink-400"></i>
+
+                </div>
+
+                <div class="p-7">
+
+                    <span class="text-xs text-pink-400 font-semibold">
+                        FULL STACK
+                    </span>
+
+                    <h3 class="text-xl font-bold mt-2">
+                        E-Commerce Application
+                    </h3>
+
+                    <p class="text-gray-400 leading-7 mt-4 text-sm">
+
+                        Full-stack e-commerce application built with
+                        Python Django, HTML, CSS, JavaScript, AJAX,
+                        Bootstrap and Razorpay integration.
+
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 mt-5">
+
+                        <span class="px-3 py-1 rounded-full bg-pink-500/10 text-pink-300 text-xs">
+                            Django
+                        </span>
+
+                        <span class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-300 text-xs">
+                            Razorpay
+                        </span>
+
+                        <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-xs">
+                            AJAX
+                        </span>
+
+                    </div>
+
+                    <div class="mt-6">
+
+                        <a href="https://github.com/Aadharsh3171"
+                           target="_blank"
+                           rel="noopener"
+                           class="text-sm text-pink-400 font-semibold">
+
+                            View Project
+                            <i class="fa-solid fa-arrow-right ml-1"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 2 -->
+
+            <article class="project-card glass rounded-3xl overflow-hidden reveal">
+
+                <div class="h-48 bg-gradient-to-br from-indigo-600/30 via-blue-600/20 to-black flex items-center justify-center">
+
+                    <i class="fa-solid fa-eye text-6xl text-indigo-400"></i>
+
+                </div>
+
+                <div class="p-7">
+
+                    <span class="text-xs text-indigo-400 font-semibold">
+                        MACHINE LEARNING
+                    </span>
+
+                    <h3 class="text-xl font-bold mt-2">
+                        Drowsiness Detection System
+                    </h3>
+
+                    <p class="text-gray-400 leading-7 mt-4 text-sm">
+
+                        Machine-learning-based application designed
+                        to detect driver drowsiness and provide alerts
+                        through a Django-based web system.
+
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 mt-5">
+
+                        <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-xs">
+                            Python
+                        </span>
+
+                        <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 text-xs">
+                            Django
+                        </span>
+
+                        <span class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-300 text-xs">
+                            ML
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 3 -->
+
+            <article class="project-card glass rounded-3xl overflow-hidden reveal">
+
+                <div class="h-48 bg-gradient-to-br from-purple-600/30 via-pink-600/20 to-black flex items-center justify-center">
+
+                    <i class="fa-solid fa-laptop-code text-6xl text-purple-400"></i>
+
+                </div>
+
+                <div class="p-7">
+
+                    <span class="text-xs text-purple-400 font-semibold">
+                        FRONTEND
+                    </span>
+
+                    <h3 class="text-xl font-bold mt-2">
+                        Modern Portfolio
+                    </h3>
+
+                    <p class="text-gray-400 leading-7 mt-4 text-sm">
+
+                        Responsive portfolio website featuring
+                        modern UI, animations, responsive layouts
+                        and interactive components.
+
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 mt-5">
+
+                        <span class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-300 text-xs">
+                            HTML
+                        </span>
+
+                        <span class="px-3 py-1 rounded-full bg-pink-500/10 text-pink-300 text-xs">
+                            CSS
+                        </span>
+
+                        <span class="px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-300 text-xs">
+                            JavaScript
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EXPERIENCE -->
+
+<section id="experience" class="py-24 sm:py-28">
+
+    <div class="max-w-5xl mx-auto px-5 sm:px-6">
+
+        <div class="text-center reveal">
+
+            <p class="text-pink-400 font-semibold">
+                EXPERIENCE
+            </p>
+
+            <h2 class="section-title font-space text-4xl sm:text-5xl font-bold mt-3">
+                Development Journey
+            </h2>
+
+        </div>
+
+
+        <div class="mt-14 space-y-6">
+
+            <div class="glass rounded-3xl p-6 sm:p-8 reveal">
+
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-3">
+
+                    <div>
+
+                        <p class="text-pink-400 text-sm font-semibold">
+                            DEVELOPMENT
+                        </p>
+
+                        <h3 class="text-2xl font-bold mt-2">
+                            Python Full-Stack Development
+                        </h3>
+
+                    </div>
+
+                    <span class="text-gray-500 text-sm">
+                        Techolas Technologies, Palakkad
+                    </span>
+
+                </div>
+
+                <p class="text-gray-400 leading-8 mt-5">
+
+                    Developed practical experience in Python, Django,
+                    HTML, CSS, JavaScript and SQL. Worked on full-stack
+                    applications involving authentication, CRUD
+                    operations, database management and responsive
+                    interfaces.
+
+                </p>
+
+            </div>
+
+
+            <div class="glass rounded-3xl p-6 sm:p-8 reveal">
+
+                <p class="text-purple-400 text-sm font-semibold">
+                    CONTINUOUS LEARNING
+                </p>
+
+                <h3 class="text-2xl font-bold mt-2">
+                    Self-Learning Developer
+                </h3>
+
+                <p class="text-gray-400 leading-8 mt-5">
+
+                    Continuously building personal projects, learning
+                    new technologies and improving development,
+                    debugging and problem-solving skills.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section id="services" class="py-24 sm:py-28 bg-white/[0.015]">
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+
+        <div class="text-center reveal">
+
+            <p class="text-pink-400 font-semibold">
+                WHAT I DO
+            </p>
+
+            <h2 class="section-title font-space text-4xl sm:text-5xl font-bold mt-3">
+                What I Can Build
+            </h2>
+
+        </div>
+
+
+        <div class="grid md:grid-cols-3 gap-6 mt-12">
+
+            <div class="glass rounded-3xl p-8 reveal">
+
+                <div class="w-14 h-14 rounded-2xl bg-pink-500/10 flex items-center justify-center">
+
+                    <i class="fa-solid fa-code text-pink-400 text-xl"></i>
+
+                </div>
+
+                <h3 class="text-xl font-bold mt-6">
+                    Web Development
+                </h3>
+
+                <p class="text-gray-400 leading-7 mt-4">
+                    Building responsive, modern and user-friendly
+                    websites and web applications.
+                </p>
+
+            </div>
+
+
+            <div class="glass rounded-3xl p-8 reveal">
+
+                <div class="w-14 h-14 rounded-2xl bg-purple-500/10 flex items-center justify-center">
+
+                    <i class="fa-solid fa-server text-purple-400 text-xl"></i>
+
+                </div>
+
+                <h3 class="text-xl font-bold mt-6">
+                    Backend Development
+                </h3>
+
+                <p class="text-gray-400 leading-7 mt-4">
+                    Developing backend systems and REST APIs using
+                    Python, Django and SQL databases.
+                </p>
+
+            </div>
+
+
+            <div class="glass rounded-3xl p-8 reveal">
+
+                <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 flex items-center justify-center">
+
+                    <i class="fa-solid fa-bug text-indigo-400 text-xl"></i>
+
+                </div>
+
+                <h3 class="text-xl font-bold mt-6">
+                    Debugging & Problem Solving
+                </h3>
+
+                <p class="text-gray-400 leading-7 mt-4">
+                    Identifying issues, debugging applications and
+                    improving software functionality.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="py-24 sm:py-32">
+
+    <div class="max-w-5xl mx-auto px-5 sm:px-6">
+
+        <div class="glass rounded-[2rem] p-8 sm:p-14 text-center relative overflow-hidden reveal">
+
+            <div class="absolute w-80 h-80 bg-pink-600/10 rounded-full blur-[100px] -top-40 -left-40"></div>
+
+            <div class="absolute w-80 h-80 bg-purple-600/10 rounded-full blur-[100px] -bottom-40 -right-40"></div>
+
+            <div class="relative">
+
+                <p class="text-pink-400 font-semibold">
+                    HAVE AN OPPORTUNITY?
+                </p>
+
+                <h2 class="font-space text-4xl sm:text-6xl font-bold mt-4">
+
+                    Let's work
+
+                    <span class="gradient-text">
+                        together.
+                    </span>
+
+                </h2>
+
+                <p class="text-gray-400 max-w-xl mx-auto mt-6 leading-7">
+
+                    Interested in working together or discussing
+                    a project? Feel free to get in touch.
+
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mt-8">
+
+                    <a href="mailto:aadharshaadhu@gmail.com"
+                       class="gradient-btn px-7 py-3.5 rounded-xl font-semibold">
+
+                        <i class="fa-solid fa-envelope mr-2"></i>
+
+                        Email Me
+
+                    </a>
+
+                    <a href="https://github.com/Aadharsh3171"
+                       target="_blank"
+                       rel="noopener"
+                       class="glass px-7 py-3.5 rounded-xl font-semibold hover:bg-white/10 transition">
+
+                        <i class="fa-brands fa-github mr-2"></i>
+
+                        GitHub
+
+                    </a>
+
+                </div>
+
+                <div class="mt-8 text-gray-500 text-sm">
+                    aadharshaadhu@gmail.com
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="border-t border-white/5">
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8">
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-5">
+
+            <p class="text-gray-500 text-sm text-center sm:text-left">
+
+                © <span id="year"></span>
+                Aadharsh A. All rights reserved.
+
+            </p>
+
+            <div class="flex items-center gap-5">
+
+                <a href="https://github.com/Aadharsh3171"
+                   target="_blank"
+                   rel="noopener"
+                   class="text-gray-500 hover:text-white transition">
+
+                    GitHub
+
+                </a>
+
+                <a href="mailto:aadharshaadhu@gmail.com"
+                   class="text-gray-500 hover:text-pink-400 transition">
+
+                    Email
+
+                </a>
+
+                <button id="topButton"
+                        class="w-10 h-10 glass rounded-xl flex items-center justify-center hover:text-pink-400 transition"
+                        aria-label="Back to top">
+
+                    <i class="fa-solid fa-arrow-up"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+    /* MOBILE MENU */
+
+    const menuButton =
+        document.getElementById("menuButton");
+
+    const mobileMenu =
+        document.getElementById("mobileMenu");
+
+    menuButton.addEventListener("click", () => {
+
+        mobileMenu.classList.toggle("hidden");
+
+        const icon =
+            menuButton.querySelector("i");
+
+        if (mobileMenu.classList.contains("hidden")) {
+
+            icon.classList.remove("fa-xmark");
+            icon.classList.add("fa-bars");
+
+        } else {
+
+            icon.classList.remove("fa-bars");
+            icon.classList.add("fa-xmark");
+
+        }
+
+    });
+
+
+    document.querySelectorAll(".mobile-link").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            mobileMenu.classList.add("hidden");
+
+            const icon =
+                menuButton.querySelector("i");
+
+            icon.classList.remove("fa-xmark");
+            icon.classList.add("fa-bars");
+
+        });
+
+    });
+
+
+    /* TYPING EFFECT */
+
+    const typing =
+        document.getElementById("typing");
+
+    const roles = [
+        "Frontend Developer",
+        "Backend Developer",
+        "Python Full-Stack Developer",
+        "Web Developer"
+    ];
+
+    let roleIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+
+    function typeWriter() {
+
+        const current =
+            roles[roleIndex];
+
+        if (!deleting) {
+
+            typing.textContent =
+                current.substring(
+                    0,
+                    charIndex + 1
+                );
+
+            charIndex++;
+
+            if (charIndex === current.length) {
+
+                deleting = true;
+
+                setTimeout(
+                    typeWriter,
+                    1500
+                );
+
+                return;
+
+            }
+
+        } else {
+
+            typing.textContent =
+                current.substring(
+                    0,
+                    charIndex - 1
+                );
+
+            charIndex--;
+
+            if (charIndex === 0) {
+
+                deleting = false;
+
+                roleIndex++;
+
+                if (roleIndex >= roles.length) {
+                    roleIndex = 0;
+                }
+
+            }
+
+        }
+
+        setTimeout(
+            typeWriter,
+            deleting ? 45 : 80
+        );
+
+    }
+
+    typeWriter();
+
+
+    /* SCROLL REVEAL */
+
+    const revealElements =
+        document.querySelectorAll(".reveal");
+
+    const observer =
+        new IntersectionObserver(
+
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("show");
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.12
+            }
+
+        );
+
+
+    revealElements.forEach(element => {
+
+        observer.observe(element);
+
+    });
+
+
+    /* NAVBAR + SCROLL PROGRESS */
+
+    const navbar =
+        document.getElementById("navbar");
+
+    const progressBar =
+        document.getElementById("progressBar");
+
+
+    window.addEventListener("scroll", () => {
+
+        if (window.scrollY > 30) {
+
+            navbar.classList.add("shadow-2xl");
+
+        } else {
+
+            navbar.classList.remove("shadow-2xl");
+
+        }
+
+
+        const scrollTop =
+            document.documentElement.scrollTop;
+
+        const scrollHeight =
+            document.documentElement.scrollHeight -
+            document.documentElement.clientHeight;
+
+        const progress =
+            (scrollTop / scrollHeight) * 100;
+
+        progressBar.style.width =
+            progress + "%";
+
+    });
+
+
+    /* BACK TO TOP */
+
+    document
+        .getElementById("topButton")
+        .addEventListener("click", () => {
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: "smooth"
+
+            });
+
+        });
+
+
+    /* CURRENT YEAR */
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
